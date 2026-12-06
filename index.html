@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إلورا | ELORA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FDFAF5; --paper:#FFFDF9; --rose:#C58C9B; --rose-d:#966B78; --wine:#3b1c28;
+  --gold:#C5A66F; --gold-l:#EBD7A8; --blush:#F4E3E1; --ink:#5b4650;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%}
+body{font-family:'Tajawal',system-ui,sans-serif;color:var(--ink);background:
+  radial-gradient(circle at 20% 10%,#fff 0,transparent 45%),
+  radial-gradient(circle at 85% 90%,#f3dcdc 0,transparent 50%),#F3E9E4;
+  display:flex;justify-content:center;padding:14px}
+.latin{font-family:'Cormorant Garamond',serif}
+
+/* الإطار الذهبي */
+.frame{position:relative;width:100%;max-width:520px;min-height:calc(100vh - 28px);background:var(--cream);
+  border:2px solid var(--gold);padding:14px;box-shadow:0 30px 70px rgba(120,70,85,.22);overflow:hidden}
+.frame::before{content:"";position:absolute;inset:8px;border:1px solid #E8C5CC;pointer-events:none;z-index:5}
+.corner{position:absolute;z-index:6;color:var(--gold);font-size:22px;background:var(--cream);width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
+.c1{top:-4px;right:-4px}.c2{top:-4px;left:-4px}.c3{bottom:-4px;right:-4px}.c4{bottom:-4px;left:-4px}
+.spark{position:absolute;color:var(--gold);opacity:.0;animation:tw 5s infinite;pointer-events:none;font-size:14px}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.6)}50%{opacity:.55;transform:scale(1.1)}}
+
+/* الرأس والتقدم */
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 22px 10px;position:relative;z-index:2}
+.brand b{display:block;color:var(--rose-d);font-size:20px;letter-spacing:1px}
+.brand small{font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.prog{width:120px;text-align:left}
+.prog span{display:block;font-size:12px;color:#a58b93;margin-bottom:6px}
+.bar{height:6px;border-radius:6px;background:#F0E1E1;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .7s cubic-bezier(.2,.8,.2,1)}
+hr.gl{border:0;height:1px;margin:0 22px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+/* الصفحات */
+main{position:relative;padding:8px 22px 30px}
+.page{display:none;animation:in .7s cubic-bezier(.2,.8,.2,1)}
+.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.center{text-align:center}
+.eyebrow{font-family:'Cormorant Garamond',serif;letter-spacing:5px;font-size:13px;color:var(--rose);text-transform:uppercase;margin:26px 0 6px}
+h1,h2{color:var(--rose-d);margin:0 0 12px;line-height:1.35}
+h1{font-size:44px;font-weight:700}h2{font-size:30px;font-weight:700}
+p{line-height:2;font-size:16px;margin:8px 0}
+.medal{width:150px;height:150px;margin:30px auto 8px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;position:relative;animation:fl 5s ease-in-out infinite}
+.medal::before{content:"";position:absolute;inset:9px;border:1px solid #E8C5CC;border-radius:50%}
+.medal span{font-size:66px;color:var(--rose);animation:rot 24s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}@keyframes fl{50%{transform:translateY(-8px)}}
+.orn{color:var(--gold);letter-spacing:14px;margin:18px 0;font-size:16px}
+
+.btn{display:inline-block;border:1px solid var(--gold);background:linear-gradient(135deg,#CC95A3,#B57F8D);color:#fff;font:500 17px 'Tajawal';
+  padding:14px 34px;border-radius:4px;cursor:pointer;box-shadow:0 10px 24px rgba(180,120,135,.35);transition:.3s;text-decoration:none}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(180,120,135,.45)}
+.btn.ghost{background:transparent;color:var(--rose-d);box-shadow:none}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+
+/* بطاقات الفكرة (قلب) */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.flip{perspective:900px;height:170px;cursor:pointer}
+.flip>div{position:relative;width:100%;height:100%;transition:transform .8s;transform-style:preserve-3d}
+.flip.open>div{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--gold);background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center}
+.face b{color:var(--rose-d);font-size:17px}.face em{font-style:normal;font-size:30px;color:var(--rose);margin-bottom:6px}
+.face small{color:#a58b93;margin-top:6px;font-size:12px}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#fff,var(--blush));font-size:14px;line-height:1.8}
+
+/* تبويبات المناسبات */
+.tabs{display:flex;gap:8px;margin:18px 0 14px;flex-wrap:wrap;justify-content:center}
+.tab{border:1px solid var(--gold);background:transparent;color:var(--rose-d);padding:9px 16px;border-radius:30px;font:500 15px 'Tajawal';cursor:pointer;transition:.3s}
+.tab.on{background:var(--rose-d);color:#fff;border-color:var(--rose-d)}
+.panel{border:1px solid var(--gold);background:var(--paper);padding:22px;position:relative;min-height:250px;animation:in .5s}
+.panel::before{content:"";position:absolute;inset:6px;border:1px solid #EBD3D6;pointer-events:none}
+.panel h3{margin:0 0 6px;color:var(--rose-d);font-size:22px}
+.type{min-height:92px;background:var(--blush);padding:14px;margin:12px 0;border-radius:4px;font-size:15px;line-height:1.9;color:var(--wine)}
+.type::after{content:"|";animation:bl 1s infinite;color:var(--gold)}@keyframes bl{50%{opacity:0}}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{font-size:13px;border:1px solid #E8D5B5;padding:4px 12px;border-radius:20px;color:#8a7451;background:#fffaf0}
+
+/* خطوات */
+.steps{counter-reset:s;margin-top:18px;display:grid;gap:12px}
+.step{border:1px solid #E9D9BD;background:var(--paper);padding:16px 62px 16px 16px;position:relative;cursor:pointer;transition:.3s}
+.step:hover{border-color:var(--gold);transform:translateX(-4px)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;right:14px;top:14px;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#a8884f);color:#fff;display:grid;place-items:center;font-weight:700}
+.step b{color:var(--rose-d);font-size:17px}
+.step p{margin:0;max-height:0;overflow:hidden;opacity:0;transition:.5s;font-size:15px;line-height:1.9}
+.step.open p{max-height:130px;opacity:1;margin-top:6px}
+
+/* نموذج الطلب */
+.form{margin-top:16px;display:grid;gap:14px}
+label{font-size:14px;color:var(--rose-d);font-weight:500}
+select,input,textarea{width:100%;margin-top:6px;border:1px solid #E3CFA8;background:var(--paper);padding:13px;font:400 16px 'Tajawal';color:var(--wine);border-radius:3px;outline:none;transition:.3s}
+select:focus,input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(197,140,155,.18)}
+textarea{min-height:90px;resize:vertical}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pick button{border:1px solid #E3CFA8;background:var(--paper);padding:12px 2px;font:500 14px 'Tajawal';color:var(--rose-d);cursor:pointer;border-radius:3px;transition:.3s}
+.pick button.on{background:var(--rose-d);color:#fff;border-color:var(--rose-d);transform:translateY(-2px)}
+.sum{background:var(--blush);padding:14px;font-size:14px;line-height:1.9;border-right:3px solid var(--gold);white-space:pre-line}
+
+.nav{display:flex;justify-content:space-between;margin-top:26px}
+.nav .btn{padding:11px 22px;font-size:15px}
+footer{text-align:center;color:#a58b93;font-size:12px;padding:0 0 22px;letter-spacing:1px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,40px);background:var(--wine);color:var(--gold-l);padding:12px 22px;border:1px solid var(--gold);opacity:0;transition:.4s;z-index:99}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="frame" id="frame">
+  <i class="corner c1">✦</i><i class="corner c2">✦</i><i class="corner c3">✦</i><i class="corner c4">✦</i>
+
+  <header>
+    <div class="brand"><b class="latin">ELORA | إلورا</b><small>Digital Experiences, Made Meaningful</small></div>
+    <div class="prog"><span id="plabel">البداية</span><div class="bar"><i id="pbar"></i></div></div>
+  </header>
+  <hr class="gl">
+
+  <main>
+    <!-- 1 البداية -->
+    <section class="page on center" data-title="البداية">
+      <div class="medal"><span>❀</span></div>
+      <div class="eyebrow">ELORA | إلورا</div>
+      <h1>خليك مميز</h1>
+      <p>قدّم رسالة بطريقة مختلفة للشخص اللي بتحبه.<br>مع إلورا، كل مناسبة إلها حكايتها، وكل رسالة إلها طريقة مميزة توصل فيها.</p>
+      <div class="orn">✦ ❀ ✦</div>
+      <div class="row"><button class="btn" data-go="1">اكتشفوا إلورا</button></div>
+    </section>
+
+    <!-- 2 الفكرة -->
+    <section class="page center" data-title="الفكرة">
+      <div class="eyebrow">The Idea</div>
+      <h2>مش مجرد كلمات</h2>
+      <p>اكبس على كل بطاقة لتشوف شو بتخبي</p>
+      <div class="cards">
+        <div class="flip"><div><div class="face"><em>✉</em><b>رسالتك</b><small>اكبس لتنقلب</small></div><div class="face back">بتتحول من كلمات عادية لتجربة بتنعاش خطوة بخطوة.</div></div></div>
+        <div class="flip"><div><div class="face"><em>✦</em><b>تفاصيلك</b><small>اكبس لتنقلب</small></div><div class="face back">كل مناسبة إلها أسلوبها، وكل تفصيل إله معنى.</div></div></div>
+        <div class="flip"><div><div class="face"><em>♡</em><b>موقع خاص فيك</b><small>اكبس لتنقلب</small></div><div class="face back">لكل شخص موقعه الخاص، حسب طلبه وتصميمه.</div></div></div>
+        <div class="flip"><div><div class="face"><em>⏱</em><b>بسرعة</b><small>اكبس لتنقلب</small></div><div class="face back">بيجهز خلال ساعة من الطلب.</div></div></div>
+      </div>
+      <div class="nav"><button class="btn ghost" data-go="0">رجوع</button><button class="btn" data-go="2">تعرّفوا على خدماتنا</button></div>
+    </section>
+
+    <!-- 3 الخدمات -->
+    <section class="page" data-title="خدماتنا">
+      <div class="center"><div class="eyebrow">What We Create</div><h2>تجارب لكل مناسبة</h2></div>
+      <div class="tabs" id="tabs"></div>
+      <div class="panel" id="panel"></div>
+      <div class="nav"><button class="btn ghost" data-go="1">رجوع</button><button class="btn" data-go="3">كيف بتتم التجربة؟</button></div>
+    </section>
+
+    <!-- 4 كيف -->
+    <section class="page" data-title="الخطوات">
+      <div class="center"><div class="eyebrow">How It Works</div><h2>أربع خطوات بس</h2><p>اكبس على كل خطوة</p></div>
+      <div class="steps">
+        <div class="step"><b>اختار تجربتك</b><p>رسالة، كرت عرس أو خطبة، تهنئة عيد ميلاد، أو كتاب خاص.</p></div>
+        <div class="step"><b>احكيلنا التفاصيل</b><p>الأسماء، الكلام، الصور، والألوان أو التصميم اللي بتحبه.</p></div>
+        <div class="step"><b>منجهزلك موقعك الخاص</b><p>موقع خاص فيك بيتنقل فيه الشخص من صفحة لصفحة، وكل ضغطة بتكشف تفصيل جديد.</p></div>
+        <div class="step"><b>استلم وشارك</b><p>بيجهز خلال ساعة من الطلب، وبتبعته للشخص اللي بتحبه برابط.</p></div>
+      </div>
+      <div class="nav"><button class="btn ghost" data-go="2">رجوع</button><button class="btn" data-go="4">اطلب هسه</button></div>
+    </section>
+
+    <!-- 5 الطلب -->
+    <section class="page" data-title="الطلب">
+      <div class="center"><div class="eyebrow">Your Order</div><h2>جهّز طلبك</h2></div>
+      <div class="form">
+        <div><label>شو بدك؟</label>
+          <div class="pick" id="pick"><button data-v="رسالة رقمية">رسالة</button><button data-v="كرت عرس أو خطبة">كرت</button><button data-v="تهنئة عيد ميلاد">تهنئة</button><button data-v="كتاب خاص">كتاب</button></div></div>
+        <div><label>اسمك</label><input id="n1" placeholder="اسمك الكريم"></div>
+        <div><label>لمين الهدية؟</label><input id="n2" placeholder="اسم الشخص"></div>
+        <div><label>الكلام اللي بدك ياه</label><textarea id="msg" placeholder="اكتب اللي بقلبك…"></textarea></div>
+        <div><label>التصميم</label>
+          <select id="style"><option>ورد وردي وذهبي</option><option>كلاسيك فاخر</option><option>بسيط وهادي</option><option>داكن وذهبي</option></select></div>
+        <div class="sum" id="sum"></div>
+        <a class="btn" id="ig" target="_blank" rel="noopener" style="text-align:center">ابعت الطلب على إنستغرام</a>
+        <small class="center" style="text-align:center;color:#a58b93">بينفتح الإنستا وبينسخ طلبك، الصقه بالمحادثة وابعته ✨</small>
+      </div>
+      <div class="nav"><button class="btn ghost" data-go="3">رجوع</button><button class="btn ghost" data-go="5">التالي</button></div>
+    </section>
+
+    <!-- 6 الختام -->
+    <section class="page center" data-title="الختام">
+      <div class="medal"><span>❀</span></div>
+      <div class="eyebrow">ELORA | إلورا</div>
+      <h2>لأن طريقة التقديم بتفرق</h2>
+      <p>كرت عرس رقمي، رسالة مميزة، تهنئة عيد ميلاد أو كتاب خاص…<br>إلورا بتحوّل مناسبتك إلى تجربة بتوصل إحساسك بطريقة أجمل.</p>
+      <div class="orn">✦ ❀ ✦</div>
+      <p style="color:var(--rose-d);font-weight:700">إلورا، رسالتك بتجربة مميزة.</p>
+      <div class="row"><button class="btn ghost" data-go="0">إعادة الجولة من البداية</button></div>
+    </section>
+  </main>
+  <footer class="latin">ELORA ♡ DIGITAL EXPERIENCES</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== غيّر هدول بس ===== */
+const INSTAGRAM = "elora.jo7";   // اسم حسابك بالإنستا بدون @
+/* ======================== */
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const pages=$$('.page'); let cur=0;
+function go(i){
+  cur=i; pages.forEach((p,k)=>p.classList.toggle('on',k===i));
+  $('#plabel').textContent=pages[i].dataset.title;
+  $('#pbar').style.width=(i/(pages.length-1)*100)+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(i===2) typeNow();
+}
+$$('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
+
+/* بطاقات تنقلب + خطوات تنفتح */
+$$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open'));
+$$('.step').forEach(s=>s.onclick=()=>s.classList.toggle('open'));
+
+/* المناسبات */
+const occ=[
+ {n:'💌 رسالة',t:'رسالة رقمية مميزة',d:'للشخص اللي بتحبه، بصفحات بتنفتح واحدة واحدة.',s:'إلى أغلى إنسان… في كلام كتير بقلبي، وحبيت يوصلك بطريقة بتشبهك.',c:['صور','موسيقى','كلامك إنت']},
+ {n:'💍 كرت',t:'كرت عرس أو خطبة',d:'دعوة بتبين الفرح من أول لمسة، فيها الموعد والمكان والخريطة.',s:'يسعدنا حضوركم فرحتنا… بتفاصيل الحفل وموقع القاعة بكبسة وحدة.',c:['الموعد','الموقع','تأكيد الحضور']},
+ {n:'🎂 تهنئة',t:'تهنئة عيد ميلاد',d:'تهنئة بتفرّح من القلب، بألوان ولمسات خاصة فيه.',s:'كل عام وإنت بخير… وهاي الهدية الصغيرة اللي بتحكي كل اللي بقلبي.',c:['صور','أمنية','مفاجأة']},
+ {n:'📖 كتاب',t:'كتاب رقمي خاص',d:'كتاب لأي شخص وبالكلام اللي بدك ياه، بتقلّب صفحاته بإيدك.',s:'الصفحة الأولى: حكايتنا بدأت… وكل صفحة جاية فيها ذكرى.',c:['صفحات','ذكريات','تصميم خاص']}];
+const tabs=$('#tabs'),panel=$('#panel'); let ti=0, tm;
+occ.forEach((o,i)=>{const b=document.createElement('button');b.className='tab'+(i?'':' on');b.textContent=o.n;b.onclick=()=>{ti=i;$$('.tab').forEach((x,k)=>x.classList.toggle('on',k===i));typeNow()};tabs.appendChild(b)});
+function typeNow(){
+  const o=occ[ti]; clearInterval(tm);
+  panel.innerHTML=`<h3>${o.t}</h3><p>${o.d}</p><div class="type"></div><div class="chips">${o.c.map(x=>`<span>${x}</span>`).join('')}</div>`;
+  const el=$('.type',panel); let k=0;
+  tm=setInterval(()=>{el.textContent=o.s.slice(0,++k); if(k>=o.s.length)clearInterval(tm)},38);
+}
+
+/* الطلب */
+let kind='';
+$$('#pick button').forEach(b=>b.onclick=()=>{kind=b.dataset.v;$$('#pick button').forEach(x=>x.classList.toggle('on',x===b));upd()});
+['n1','n2','msg','style'].forEach(id=>$('#'+id).addEventListener('input',upd));
+function text(){
+  return `أهلًا إلورا 🤍\nبدي: ${kind||'—'}\nاسمي: ${$('#n1').value||'—'}\nلمين: ${$('#n2').value||'—'}\nالكلام: ${$('#msg').value||'—'}\nالتصميم: ${$('#style').value}`;
+}
+function upd(){$('#sum').textContent=text()}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
+$('#ig').href=`https://ig.me/m/${INSTAGRAM}`;
+$('#ig').addEventListener('click',e=>{
+  if(!kind){e.preventDefault();toast('اختار شو بدك أول');return}
+  try{navigator.clipboard.writeText(text())}catch(_){}
+  toast('انسخ الطلب، الصقه بالمحادثة')});
+upd();
+
+/* نجوم متلألئة */
+for(let i=0;i<16;i++){const s=document.createElement('i');s.className='spark';s.textContent='✦';
+  s.style.cssText=`top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*5}s;font-size:${8+Math.random()*12}px`;$('#frame').appendChild(s)}
+</script>
+</body>
+                                                                                 </html>
